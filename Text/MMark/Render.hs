@@ -64,9 +64,10 @@ import Data.List.NonEmpty (NonEmpty (..))
 import Data.List.NonEmpty qualified as NE
 import Data.Text qualified as T
 import Lucid
+import Text.URI qualified as URI
+
 import Text.MMark.Internal.Type
 import Text.MMark.Util
-import Text.URI qualified as URI
 
 -- | Render an 'MMark' markdown document. You can then render @'Html' ()@ to
 -- various things:

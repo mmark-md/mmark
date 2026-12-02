@@ -15,12 +15,13 @@ import Data.Text.IO qualified as TIO
 import Lucid
 import Test.Hspec
 import Test.Hspec.Megaparsec
+import Text.Megaparsec (ErrorFancy (..), errorBundlePretty)
+
 import Text.MMark (MMark, MMarkErr (..))
 import Text.MMark qualified as MMark
 import Text.MMark.TestUtils
 import Text.MMark.Trans (Bni, Inline (..), Trans)
 import Text.MMark.Trans qualified as Trans
-import Text.Megaparsec (ErrorFancy (..), errorBundlePretty)
 
 -- NOTE This test suite is mostly based on (sometimes altered) examples from
 -- the CommonMark specification. We use the version 0.31.2 (2024-01-28),
@@ -146,10 +147,12 @@ spec = parallel $ do
           ==-> "<p>&lt;a href=&quot;\246\246.html&quot;&gt;</p>\n"
       it "CM32" $
         "[foo](/f&ouml;&ouml; \"f&ouml;&ouml;\")"
-          ##-> p_ (a_ [href_ "/f%26ouml%3b%26ouml%3b", title_ "f\246\246"] "foo")
+          ##-> p_
+            (a_ [href_ "/f%26ouml%3b%26ouml%3b", title_ "f\246\246"] "foo")
       it "CM33" $
         "[foo]\n\n[foo]: /f&ouml;&ouml; \"f&ouml;&ouml;\""
-          ##-> p_ (a_ [href_ "/f%26ouml%3b%26ouml%3b", title_ "f\246\246"] "foo")
+          ##-> p_
+            (a_ [href_ "/f%26ouml%3b%26ouml%3b", title_ "f\246\246"] "foo")
       it "CM34" $
         "``` f&ouml;&ouml;\nfoo\n```"
           ==-> "<pre><code class=\"language-f\246\246\">foo\n</code></pre>\n"
@@ -171,7 +174,16 @@ spec = parallel $ do
         "&#9;foo\n" ==-> "<p>\tfoo</p>\n"
       it "CM41" $
         let s = "[a](url &quot;tit&quot;)\n"
-         in s ~-> err 8 (utok '&' <> etok '"' <> etok '\'' <> etok '(' <> etok ')' <> ews)
+         in s
+              ~-> err
+                8
+                ( utok '&'
+                    <> etok '"'
+                    <> etok '\''
+                    <> etok '('
+                    <> etok ')'
+                    <> ews
+                )
     context "3.1 Precedence"
       $ it "CM42"
       $ let s = "- `one\n- two`"
@@ -243,7 +255,8 @@ spec = parallel $ do
       it "CM65" $
         "\\## foo" ==-> "<p>## foo</p>\n"
       it "CM66" $
-        "# foo *bar* \\*baz\\*" ==-> "<h1 id=\"foo-bar-baz\">foo <em>bar</em> *baz*</h1>\n"
+        "# foo *bar* \\*baz\\*"
+          ==-> "<h1 id=\"foo-bar-baz\">foo <em>bar</em> *baz*</h1>\n"
       it "CM67" $
         "#                  foo                     "
           ==-> "<h1 id=\"foo\">foo</h1>\n"
@@ -435,7 +448,10 @@ spec = parallel $ do
          in s
               ~-> err
                 15
-                (ueof <> elabel "closing code fence" <> elabel "code block content")
+                ( ueof
+                    <> elabel "closing code fence"
+                    <> elabel "code block content"
+                )
       -- NOTE CommonMark closes the code fence implicitly when the block
       -- quote containing it ends, while MMark requires an explicit closing
       -- fence, see CM126, CM127, CM137, and CM139. The block quote ends at the
@@ -472,7 +488,10 @@ spec = parallel $ do
          in s
               ~-> err
                 16
-                (ueof <> elabel "closing code fence" <> elabel "code block content")
+                ( ueof
+                    <> elabel "closing code fence"
+                    <> elabel "code block content"
+                )
       it "CM138" $
         "``` ```\naaa"
           ==-> "<p><code> </code>\naaa</p>\n"
@@ -481,7 +500,10 @@ spec = parallel $ do
          in s
               ~-> err
                 18
-                (ueof <> elabel "closing code fence" <> elabel "code block content")
+                ( ueof
+                    <> elabel "closing code fence"
+                    <> elabel "code block content"
+                )
       it "CM140" $
         "foo\n```\nbar\n```\nbaz"
           ==-> "<p>foo</p>\n<pre><code>bar\n</code></pre>\n<p>baz</p>\n"
@@ -511,7 +533,8 @@ spec = parallel $ do
       return ()
     context "4.7 Link reference definitions" $ do
       it "CM192" $
-        "[foo]: /url \"title\"\n\n[foo]" ##-> p_ (a_ [href_ "/url", title_ "title"] "foo")
+        "[foo]: /url \"title\"\n\n[foo]"
+          ##-> p_ (a_ [href_ "/url", title_ "title"] "foo")
       it "CM193" $
         "   [foo]: \n      /url  \n           'the title'  \n\n[foo]"
           ##-> p_ (a_ [href_ "/url", title_ "the title"] "foo")
@@ -1395,7 +1418,13 @@ spec = parallel $ do
          in s
               ~-> err
                 11
-                (utok 'u' <> etok '"' <> etok '\'' <> etok '(' <> etok ')' <> ews)
+                ( utok 'u'
+                    <> etok '"'
+                    <> etok '\''
+                    <> etok '('
+                    <> etok ')'
+                    <> ews
+                )
       it "CM489" $
         let s = "[link](</my uri>)\n"
          in s ~-> err 11 (utok ' ' <> euric <> etok '>')
@@ -1404,7 +1433,13 @@ spec = parallel $ do
          in s
               ~-> err
                 11
-                (utok 'b' <> etok '"' <> etok '\'' <> etok '(' <> etok ')' <> ews)
+                ( utok 'b'
+                    <> etok '"'
+                    <> etok '\''
+                    <> etok '('
+                    <> etok ')'
+                    <> ews
+                )
       it "CM491" $
         let s = "[link](<foo\nbar>)\n"
          in s ~-> err 11 (utok '\n' <> euric <> etok '>')
@@ -1706,7 +1741,13 @@ spec = parallel $ do
          in s
               ~-> err
                 10
-                (utok 'a' <> etok '"' <> etok '\'' <> etok '(' <> etok ')' <> ews)
+                ( utok 'a'
+                    <> etok '"'
+                    <> etok '\''
+                    <> etok '('
+                    <> etok ')'
+                    <> ews
+                )
       it "CM569" $
         let s = "[foo][bar][baz]\n\n[baz]: /url"
          in s ~-> errFancy 6 (couldNotMatchRef "bar" ["baz"])
@@ -1944,7 +1985,8 @@ spec = parallel $ do
         "**It's ~bad~** news."
           ==-> "<p><strong>It&#39;s <sub>bad</sub></strong> news.</p>\n"
       it "works inside a word" $
-        "H~2~O is not O~2~." ==-> "<p>H<sub>2</sub>O is not O<sub>2</sub>.</p>\n"
+        "H~2~O is not O~2~."
+          ==-> "<p>H<sub>2</sub>O is not O<sub>2</sub>.</p>\n"
     context "superscript" $ do
       it "works in simplest form" $
         "It's ^bad^ news."
@@ -2022,14 +2064,23 @@ spec = parallel $ do
                 )
     context "tables" $ do
       it "recognizes single column tables" $ do
-        let o = "<table>\n<thead>\n<tr><th>Foo</th></tr>\n</thead>\n<tbody>\n<tr><td>foo</td></tr>\n</tbody>\n</table>\n"
+        let o =
+              "<table>\n<thead>\n<tr><th>Foo</th></tr>\n</thead>\n<tbody>\n<tr><td>foo</td></tr>\n</tbody>\n</table>\n"
         "|Foo\n---\nfoo" ==-> o
         "Foo|\n---\nfoo" ==-> o
         "| Foo |\n ---  \n  foo  " ==-> o
         "| Foo |\n| --- |\n| foo |" ==-> o
       it "reports correct parse errors when parsing the header line" $
         ( let s = "Foo | Bar\na-- | ---"
-           in s ~-> err 10 (utok 'a' <> etok '-' <> etok ':' <> etok '|' <> elabel "white space")
+           in s
+                ~-> err
+                  10
+                  ( utok 'a'
+                      <> etok '-'
+                      <> etok ':'
+                      <> etok '|'
+                      <> elabel "white space"
+                  )
         )
           >> ( let s = "Foo | Bar\n-a- | ---"
                 in s ~-> err 11 (utok 'a' <> etok '-')
@@ -2038,7 +2089,15 @@ spec = parallel $ do
                 in s ~-> err 12 (utok 'a' <> etok '-')
              )
           >> ( let s = "Foo | Bar\n---a | ---"
-                in s ~-> err 13 (utok 'a' <> etok '-' <> etok ':' <> etok '|' <> elabel "white space")
+                in s
+                     ~-> err
+                       13
+                       ( utok 'a'
+                           <> etok '-'
+                           <> etok ':'
+                           <> etok '|'
+                           <> elabel "white space"
+                       )
              )
       it "falls back to paragraph when header line is weird enough" $
         "Foo | Bar\nab- | ---"
@@ -2047,7 +2106,8 @@ spec = parallel $ do
         ( let s = "Foo | Bar | Baz\n--- | --- | ---\nfoo | bar"
            in s ~-> err 41 (ulabel "end of table block" <> etok '|' <> eic)
         )
-          >> ( let s = "Foo | Bar | Baz\n--- | --- | ---\nfoo | bar\n\nHere it goes."
+          >> ( let s =
+                     "Foo | Bar | Baz\n--- | --- | ---\nfoo | bar\n\nHere it goes."
                 in s ~-> err 41 (utok '\n' <> etok '|' <> eic)
              )
       it "recognizes escaped pipes" $
@@ -2415,7 +2475,8 @@ euric =
 -- | The error component complaining that the given 'Text' is not in left-
 -- or right- flanking position.
 nonFlanking :: Text -> EF MMarkErr
-nonFlanking = fancy . ErrorCustom . NonFlankingDelimiterRun . NE.fromList . T.unpack
+nonFlanking =
+  fancy . ErrorCustom . NonFlankingDelimiterRun . NE.fromList . T.unpack
 
 unmatchedClosing :: Text -> EF MMarkErr
 unmatchedClosing =

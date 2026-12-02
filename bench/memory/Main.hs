@@ -1,8 +1,9 @@
 module Main (main) where
 
 import Data.Text.IO qualified as T
-import Text.MMark qualified as MMark
 import Weigh
+
+import Text.MMark qualified as MMark
 
 main :: IO ()
 main = mainWith $ do

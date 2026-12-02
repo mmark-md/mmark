@@ -149,10 +149,11 @@ import Control.Foldl qualified as L
 import Data.Aeson
 import Data.Functor.Identity (runIdentity)
 import Data.Text (Text)
+import Text.Megaparsec (ParseErrorBundle)
+
 import Text.MMark.Internal.Type
 import Text.MMark.Parser (MMarkErr (..), parse)
 import Text.MMark.Render (render)
-import Text.Megaparsec (ParseErrorBundle)
 
 ----------------------------------------------------------------------------
 -- Scanning
@@ -172,7 +173,7 @@ scanner a f = L.Fold f a id
 --
 -- @since 0.0.2.0
 scannerM ::
-  (Monad m) =>
+  Monad m =>
   -- | Initial state
   m a ->
   -- | Folding function
@@ -203,7 +204,7 @@ runScanner f MMark{..} = L.fold f mmarkBlocks
 --
 -- @since 0.0.2.0
 runScannerM ::
-  (Monad m) =>
+  Monad m =>
   -- | 'L.FoldM' to use
   L.FoldM m Bni a ->
   -- | Document to scan
@@ -258,7 +259,7 @@ runTrans f = runIdentity . runTransM f
 --
 -- @since 0.1.0.0
 runTransM ::
-  (Monad m) =>
+  Monad m =>
   -- | The transformation to apply to every top-level block
   (Bni -> TransT m Bni) ->
   -- | Document to transform
@@ -302,7 +303,7 @@ runCheck t = runIdentity . runCheckM t
 --
 -- @since 0.1.0.0
 runCheckM ::
-  (Monad m) =>
+  Monad m =>
   -- | The check to run
   TransT m a ->
   -- | Document to resolve the reported positions against

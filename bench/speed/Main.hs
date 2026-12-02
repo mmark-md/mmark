@@ -2,6 +2,7 @@ module Main (main) where
 
 import Criterion.Main
 import Data.Text.IO qualified as T
+
 import Text.MMark qualified as MMark
 
 main :: IO ()
