@@ -150,7 +150,7 @@ data Block a
     Table Span (NonEmpty CellAlign) (NonEmpty (NonEmpty a))
   deriving (Show, Eq, Ord, Data, Generic, Functor, Foldable, Traversable)
 
-instance (NFData a) => NFData (Block a)
+instance NFData a => NFData (Block a)
 
 -- | Options for cell alignment in tables.
 --
@@ -334,7 +334,7 @@ type Trans = TransT Identity
 --
 -- @since 0.1.0.0
 runTransT ::
-  (Monad m) =>
+  Monad m =>
   -- | The state to resolve the offsets in reported errors against
   PosState Text ->
   -- | The extension to run
@@ -367,7 +367,7 @@ runTransT pstate (TransT m) = do
 -- about every problem at once instead of the first one only.
 --
 -- @since 0.1.0.0
-report :: (Monad m) => Span -> Text -> TransT m ()
+report :: Monad m => Span -> Text -> TransT m ()
 report Span{..} msg =
   TransT . lift . modify' $
     (FancyError spanStart (E.singleton (ErrorCustom (TransError msg))) :)
@@ -376,7 +376,7 @@ report Span{..} msg =
 -- reported before this one are preserved.
 --
 -- @since 0.1.0.0
-abort :: (Monad m) => Span -> Text -> TransT m a
+abort :: Monad m => Span -> Text -> TransT m a
 abort spn msg = report spn msg >> TransT (throwError Abort)
 
 -- | The error a transformation reports, see 'report' and 'abort'. The

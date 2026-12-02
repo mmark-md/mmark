@@ -21,9 +21,10 @@ import Data.Text (Text)
 import Data.Text.Lazy qualified as TL
 import Lucid qualified as L
 import Test.Hspec
+import Text.Megaparsec
+
 import Text.MMark (MMark, MMarkErr)
 import Text.MMark qualified as MMark
-import Text.Megaparsec
 
 ----------------------------------------------------------------------------
 -- Document creation and rendering

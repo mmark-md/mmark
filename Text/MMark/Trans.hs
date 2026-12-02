@@ -76,13 +76,15 @@ import Text.MMark.Util
 -- children already transformed.
 --
 -- @since 0.1.0.0
-bottomUpBlocks :: (Monad m) => (Bni -> m Bni) -> Bni -> m Bni
+bottomUpBlocks :: Monad m => (Bni -> m Bni) -> Bni -> m Bni
 bottomUpBlocks f = go
   where
     go = \case
       Blockquote spn xs -> traverse go xs >>= f . Blockquote spn
-      OrderedList spn w xs -> traverse (traverse go) xs >>= f . OrderedList spn w
-      UnorderedList spn xs -> traverse (traverse go) xs >>= f . UnorderedList spn
+      OrderedList spn w xs ->
+        traverse (traverse go) xs >>= f . OrderedList spn w
+      UnorderedList spn xs ->
+        traverse (traverse go) xs >>= f . UnorderedList spn
       other -> f other
 
 -- | Apply a function to every block of a block tree, outermost blocks
@@ -91,7 +93,7 @@ bottomUpBlocks f = go
 -- function returned.
 --
 -- @since 0.1.0.0
-topDownBlocks :: (Monad m) => (Bni -> m Bni) -> Bni -> m Bni
+topDownBlocks :: Monad m => (Bni -> m Bni) -> Bni -> m Bni
 topDownBlocks f = go
   where
     go x =
@@ -105,7 +107,7 @@ topDownBlocks f = go
 -- first.
 --
 -- @since 0.1.0.0
-bottomUpInlines :: (Monad m) => (Inline -> m Inline) -> Bni -> m Bni
+bottomUpInlines :: Monad m => (Inline -> m Inline) -> Bni -> m Bni
 bottomUpInlines f = bottomUpBlocks (traverse (traverse go))
   where
     go = \case
@@ -122,7 +124,7 @@ bottomUpInlines f = bottomUpBlocks (traverse (traverse go))
 -- first.
 --
 -- @since 0.1.0.0
-topDownInlines :: (Monad m) => (Inline -> m Inline) -> Bni -> m Bni
+topDownInlines :: Monad m => (Inline -> m Inline) -> Bni -> m Bni
 topDownInlines f = bottomUpBlocks (traverse (traverse go))
   where
     go x =

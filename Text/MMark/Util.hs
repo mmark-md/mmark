@@ -24,9 +24,10 @@ import Data.Char (isAlphaNum, isSpace)
 import Data.List.NonEmpty (NonEmpty (..))
 import Data.Text (Text)
 import Data.Text qualified as T
-import Text.MMark.Internal.Type
 import Text.URI (URI (..))
 import Text.URI qualified as URI
+
+import Text.MMark.Internal.Type
 
 -- | Convert a non-empty collection of 'Inline's into their plain text
 -- representation. This is used e.g. to render image descriptions.

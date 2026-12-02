@@ -71,10 +71,11 @@ import Data.Text (Text)
 import Data.Text.Metrics (damerauLevenshteinNorm)
 import Lens.Micro (Lens', over, set, (.~), (^.))
 import Lens.Micro.Extras (view)
-import Text.MMark.Parser.Internal.Type
 import Text.Megaparsec hiding (State)
 import Text.Megaparsec qualified as M
 import Text.URI (URI)
+
+import Text.MMark.Parser.Internal.Type
 
 ----------------------------------------------------------------------------
 -- Block-level parser monad
@@ -315,7 +316,7 @@ mkInitialState file input offset =
     }
 
 -- | Locally change state in a state monad and then restore it back.
-locally :: (MonadState s m) => Lens' s a -> a -> m b -> m b
+locally :: MonadState s m => Lens' s a -> a -> m b -> m b
 locally l x m = do
   y <- gets (^. l)
   modify' (set l x)

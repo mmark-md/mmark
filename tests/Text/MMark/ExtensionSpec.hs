@@ -14,14 +14,15 @@ import Data.Text qualified as T
 import Lucid qualified as L
 import Test.Hspec
 import Test.QuickCheck hiding (collect)
+import Text.Megaparsec (errorBundlePretty)
+import Text.URI qualified as URI
+
 import Text.MMark (MMark)
 import Text.MMark qualified as MMark
 import Text.MMark.Render qualified as Render
 import Text.MMark.TestUtils
 import Text.MMark.Trans (Block (..), Bni, Inline (..), Span (..), Trans, TransT)
 import Text.MMark.Trans qualified as Trans
-import Text.Megaparsec (errorBundlePretty)
-import Text.URI qualified as URI
 
 spec :: Spec
 spec = parallel $ do
@@ -106,7 +107,8 @@ spec = parallel $ do
       let check = Trans.report (Span 0 3) "just once"
       case MMark.runCheck check doc of
         Right () -> expectationFailure "the check was expected to report"
-        Left errs -> length (T.lines (T.pack (errorBundlePretty errs))) `shouldBe` 5
+        Left errs ->
+          length (T.lines (T.pack (errorBundlePretty errs))) `shouldBe` 5
     it "gives back what the check returns when it reports nothing" $ do
       doc <- mkDoc "one"
       MMark.runCheck (return (42 :: Int)) doc `shouldBe` Right 42
@@ -115,7 +117,8 @@ spec = parallel $ do
       let check = Trans.report (Span 8 13) "here"
       case MMark.runCheck check doc of
         Right () -> expectationFailure "the check was expected to report"
-        Left errs -> T.pack (errorBundlePretty errs) `shouldSatisfy` T.isInfixOf "3:1:"
+        Left errs ->
+          T.pack (errorBundlePretty errs) `shouldSatisfy` T.isInfixOf "3:1:"
   describe "runCheckM" $
     it "can perform effects" $ do
       doc <- mkDoc "one"
@@ -301,9 +304,15 @@ order f doc = do
 
 -- | The spans of the top-level blocks of a document.
 spansOf :: MMark -> [Span]
-spansOf doc = MMark.runScanner (MMark.scanner [] (\acc b -> acc ++ [Trans.blockSpan b])) doc
+spansOf doc =
+  MMark.runScanner (MMark.scanner [] (\acc b -> acc ++ [Trans.blockSpan b])) doc
 
 -- | The spans of the inlines of the last block of a document.
 inlineSpansOf :: MMark -> [Span]
 inlineSpansOf doc =
-  MMark.runScanner (MMark.scanner [] (\acc b -> acc ++ foldMap (fmap Trans.inlineSpan . NE.toList) b)) doc
+  MMark.runScanner
+    ( MMark.scanner
+        []
+        (\acc b -> acc ++ foldMap (fmap Trans.inlineSpan . NE.toList) b)
+    )
+    doc
