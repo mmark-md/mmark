@@ -181,10 +181,10 @@ spec = parallel $ do
     it "generates URIs with just that fragment" $
       property $ \fragment -> do
         let uri = Trans.headerFragment fragment
-        frag <- URI.mkFragment fragment
+        let frag = URI.mkFragment fragment
         URI.uriScheme uri `shouldBe` Nothing
         URI.uriAuthority uri `shouldBe` Left False
-        URI.uriPath uri `shouldBe` Nothing
+        URI.uriPath uri `shouldBe` []
         URI.uriQuery uri `shouldBe` []
         URI.uriFragment uri `shouldBe` Just frag
 
