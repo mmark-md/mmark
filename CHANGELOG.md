@@ -1,4 +1,4 @@
-## Unreleased
+## MMark 0.1.0.1
 
 * MMark now works with `modern-uri` 1.0.0.0, and so it renders link
   destinations as that version renders URIs: characters stay as they are
