@@ -80,7 +80,7 @@ library
     megaparsec >=8 && <10,
     microlens >=0.4 && <0.6,
     microlens-th >=0.4 && <0.5,
-    modern-uri >=0.3.4.4 && <0.4,
+    modern-uri >=1.0 && <1.1,
     mtl >=2 && <3,
     parser-combinators >=0.4 && <2,
     text-metrics >=0.3 && <0.4,
@@ -114,7 +114,7 @@ test-suite tests
     lucid >=2.9.13 && <3,
     megaparsec >=8 && <10,
     mmark,
-    modern-uri >=0.3.4.4 && <0.4,
+    modern-uri >=1.0 && <1.1,
     QuickCheck >=2.4 && <3,
 
   if impl(ghcjs >=0)

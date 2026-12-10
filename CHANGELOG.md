@@ -1,3 +1,13 @@
+## Unreleased
+
+* MMark now works with `modern-uri` 1.0.0.0, and so it renders link
+  destinations as that version renders URIs: characters stay as they are
+  written where RFC 3986 allows them, and percent-encodings use upper case
+  hexadecimal digits. For example, `<made-up-scheme://foo,bar>` and
+  `<foo+special@Bar.baz-bar0.com>` now render as the CommonMark
+  specification expects. [PR
+  146](https://github.com/mmark-md/mmark/pull/146).
+
 ## MMark 0.1.0.0
 
 * Transformations can now report errors. A transformation runs in the new

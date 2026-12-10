@@ -148,11 +148,11 @@ spec = parallel $ do
       it "CM32" $
         "[foo](/f&ouml;&ouml; \"f&ouml;&ouml;\")"
           ##-> p_
-            (a_ [href_ "/f%26ouml%3b%26ouml%3b", title_ "f\246\246"] "foo")
+            (a_ [href_ "/f&ouml;&ouml;", title_ "f\246\246"] "foo")
       it "CM33" $
         "[foo]\n\n[foo]: /f&ouml;&ouml; \"f&ouml;&ouml;\""
           ##-> p_
-            (a_ [href_ "/f%26ouml%3b%26ouml%3b", title_ "f\246\246"] "foo")
+            (a_ [href_ "/f&ouml;&ouml;", title_ "f\246\246"] "foo")
       it "CM34" $
         "``` f&ouml;&ouml;\nfoo\n```"
           ==-> "<pre><code class=\"language-f\246\246\">foo\n</code></pre>\n"
@@ -583,7 +583,7 @@ spec = parallel $ do
           ==-> "<p><a href=\"/url\">Foo</a></p>\n"
       it "CM206" $
         "[ΑΓΩ]: /%CF%86%CE%BF%CF%85\n\n[αγω]"
-          ==-> "<p><a href=\"/%cf%86%ce%bf%cf%85\">αγω</a></p>\n"
+          ==-> "<p><a href=\"/%CF%86%CE%BF%CF%85\">αγω</a></p>\n"
       it "CM207" $
         "[foo]: /url"
           ==-> ""
@@ -1444,7 +1444,7 @@ spec = parallel $ do
         let s = "[link](<foo\nbar>)\n"
          in s ~-> err 11 (utok '\n' <> euric <> etok '>')
       it "CM492" $
-        "[a](<b)c>)\n" ==-> "<p><a href=\"b%29c\">a</a></p>\n"
+        "[a](<b)c>)\n" ==-> "<p><a href=\"b)c\">a</a></p>\n"
       it "CM493" $
         let s = "[link](<foo\\>)\n"
          in s ~-> err 11 (utok '\\' <> etok '>' <> euric)
@@ -1469,16 +1469,16 @@ spec = parallel $ do
                 )
       it "CM496" $
         "[link](foo(and(bar)))\n"
-          ==-> "<p><a href=\"foo%28and%28bar\">link</a>))</p>\n"
+          ==-> "<p><a href=\"foo(and(bar\">link</a>))</p>\n"
       it "CM497" $
         "[link](foo(and(bar))\n"
-          ==-> "<p><a href=\"foo%28and%28bar\">link</a>)</p>\n"
+          ==-> "<p><a href=\"foo(and(bar\">link</a>)</p>\n"
       it "CM498" $
         let s = "[link](foo\\(and\\(bar\\))"
          in s ~-> err 10 (utok '\\' <> euric <> euri)
       it "CM499" $
         "[link](<foo(and(bar)>)"
-          ==-> "<p><a href=\"foo%28and%28bar%29\">link</a></p>\n"
+          ==-> "<p><a href=\"foo(and(bar)\">link</a></p>\n"
       it "CM500" $
         let s = "[link](foo\\)\\:)"
          in s ~-> err 10 (utok '\\' <> euric <> euri)
@@ -1490,7 +1490,7 @@ spec = parallel $ do
          in s ~-> err 10 (utok '\\' <> euric <> euri)
       it "CM503" $
         "[link](foo%20b&auml;)"
-          ==-> "<p><a href=\"foo%20b%26auml%3b\">link</a></p>\n"
+          ==-> "<p><a href=\"foo%20b&amp;auml;\">link</a></p>\n"
       it "CM504" $
         let s = "[link](\"title\")"
          in s
@@ -1848,10 +1848,10 @@ spec = parallel $ do
           ==-> "<p><a href=\"a+b+c:d\">a+b+c:d</a></p>\n"
       it "CM599" $
         "<made-up-scheme://foo,bar>"
-          ==-> "<p><a href=\"made-up-scheme://foo/%2cbar\">made-up-scheme://foo/%2cbar</a></p>\n"
+          ==-> "<p><a href=\"made-up-scheme://foo,bar\">made-up-scheme://foo,bar</a></p>\n"
       it "CM600" $
         "<https://../>"
-          ==-> "<p><a href=\"https://..\">https://..</a></p>\n"
+          ==-> "<p><a href=\"https://../\">https://../</a></p>\n"
       it "CM601" $
         "<localhost:5001/foo>"
           ==-> "<p><a href=\"localhost:5001/foo\">localhost:5001/foo</a></p>\n"
@@ -1866,7 +1866,7 @@ spec = parallel $ do
           ==-> "<p><a href=\"mailto:foo@bar.example.com\">foo@bar.example.com</a></p>\n"
       it "CM605" $
         "<foo+special@Bar.baz-bar0.com>"
-          ==-> "<p><a href=\"mailto:foo%2bspecial@Bar.baz-bar0.com\">foo+special@Bar.baz-bar0.com</a></p>\n"
+          ==-> "<p><a href=\"mailto:foo+special@Bar.baz-bar0.com\">foo+special@Bar.baz-bar0.com</a></p>\n"
       it "CM606" $
         "<foo\\+@bar.example.com>"
           ==-> "<p>&lt;foo+@bar.example.com&gt;</p>\n"

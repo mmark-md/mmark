@@ -70,7 +70,7 @@ headerFragment fragment =
   URI
     { uriScheme = Nothing,
       uriAuthority = Left False,
-      uriPath = Nothing,
+      uriPath = [],
       uriQuery = [],
-      uriFragment = URI.mkFragment fragment
+      uriFragment = Just (URI.mkFragment fragment)
     }
