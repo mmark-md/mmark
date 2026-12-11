@@ -11,3 +11,5 @@ on:
 jobs:
   ci:
     uses: mrkkrp/haskell-ci/.github/workflows/haskell-ci.yml@master
+    with:
+      run-benchmarks: true
