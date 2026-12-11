@@ -1,3 +1,8 @@
+## Unreleased
+
+* MMark no longer depends on `html-entity-map`. [PR
+  147](https://github.com/mmark-md/mmark/pull/147).
+
 ## MMark 0.1.0.1
 
 * MMark now works with `modern-uri` 1.0.0.0, and so it renders link
