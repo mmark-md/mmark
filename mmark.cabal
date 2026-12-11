@@ -83,7 +83,7 @@ library
     modern-uri >=1.0 && <1.1,
     mtl >=2 && <3,
     parser-combinators >=0.4 && <2,
-    text-metrics >=0.3 && <0.4,
+    text-metrics >=0.3 && <2,
     unordered-containers >=0.2.5 && <0.3,
 
   if !impl(ghcjs >=0)
