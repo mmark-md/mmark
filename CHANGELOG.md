@@ -1,4 +1,4 @@
-## Unreleased
+## MMark 0.1.0.2
 
 * MMark no longer depends on `html-entity-map`. [PR
   147](https://github.com/mmark-md/mmark/pull/147).
