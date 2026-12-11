@@ -32,7 +32,6 @@ import Data.Bifunctor (Bifunctor (..))
 import Data.Bool (bool)
 import Data.Char qualified as Char
 import Data.DList qualified as DList
-import Data.HTML.Entities (htmlEntityMap)
 import Data.HashMap.Strict qualified as HM
 import Data.List (delete)
 import Data.List.NonEmpty (NonEmpty (..), (<|))
@@ -54,6 +53,7 @@ import Text.URI qualified as URI
 import Text.URI.Lens (uriPath)
 
 import Text.MMark.Internal.Type
+import Text.MMark.Parser.HtmlEntities (htmlEntityMap)
 import Text.MMark.Parser.Internal
 import Text.MMark.Util
 
