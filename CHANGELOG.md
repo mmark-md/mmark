@@ -1,3 +1,8 @@
+## Unreleased
+
+* Works with Megaparsec 10, dropped support for Megaparsec older than 9.6.1.
+  [PR 149](https://github.com/mmark-md/mmark/pull/149).
+
 ## MMark 0.1.0.2
 
 * MMark no longer depends on `html-entity-map`. [PR

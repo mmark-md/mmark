@@ -22,6 +22,7 @@ import Data.Text.Lazy qualified as TL
 import Lucid qualified as L
 import Test.Hspec
 import Text.Megaparsec
+import Text.Megaparsec.State (initialPosState)
 
 import Text.MMark (MMark, MMarkErr)
 import Text.MMark qualified as MMark
@@ -77,14 +78,7 @@ input ~~-> errs'' =
     bundle =
       ParseErrorBundle
         { bundleErrors = NE.fromList errs'',
-          bundlePosState =
-            PosState
-              { pstateInput = input,
-                pstateOffset = 0,
-                pstateSourcePos = initialPos "",
-                pstateTabWidth = mkPos 4,
-                pstateLinePrefix = ""
-              }
+          bundlePosState = (initialPosState "" input){pstateTabWidth = mkPos 4}
         }
 
 -- | The same as @('~~->')@, but expects only one parse error.

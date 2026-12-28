@@ -48,6 +48,10 @@ import Text.Email.Validate qualified as Email
 import Text.Megaparsec hiding (State (..), parse)
 import Text.Megaparsec.Char hiding (eol)
 import Text.Megaparsec.Char.Lexer qualified as L
+#if !MIN_VERSION_megaparsec(10,0,0)
+import Text.Megaparsec.Char.Lexer (indentLevel)
+#endif
+import Text.Megaparsec.State qualified as State
 import Text.URI (URI)
 import Text.URI qualified as URI
 import Text.URI.Lens (uriPath)
@@ -102,13 +106,7 @@ parse file input =
 -- parser's own and the ones extensions report later on.
 initialPosState :: FilePath -> Text -> PosState Text
 initialPosState file input =
-  PosState
-    { pstateInput = input,
-      pstateOffset = 0,
-      pstateSourcePos = initialPos file,
-      pstateTabWidth = mkPos 4,
-      pstateLinePrefix = ""
-    }
+  (State.initialPosState file input){pstateTabWidth = mkPos 4}
 
 -- | The placeholder that block and inline parsers construct their results
 -- with. 'pBlock' and 'pInlines' replace it with the real span of the source
@@ -612,9 +610,15 @@ pParagraph = do
 toVirtual :: Pos -> Pos -> Pos
 toVirtual base c = mkPos (max 1 (unPos c - unPos base + 1))
 
--- | Like 'L.indentLevel', but the level is virtual.
+-- | Like 'indentLevel', but the level is virtual.
 indentLevel' :: BParser Pos
-indentLevel' = toVirtual <$> lineBase <*> L.indentLevel
+indentLevel' = toVirtual <$> lineBase <*> indentLevel
+
+#if MIN_VERSION_megaparsec(10,0,0)
+-- | Return the current indentation level.
+indentLevel :: BParser Pos
+indentLevel = sourceColumn <$> getSourcePos
+#endif
 
 -- | Like 'getSourcePos', but 'sourceColumn' of the result is virtual.
 sourcePos' :: BParser SourcePos
@@ -635,14 +639,14 @@ pQuoteMarkers n = go 0 pos1
       | k >= n = return (mkLineState k base)
       | otherwise = do
           r <- optional . try . label "block quote marker" $ do
-            c0 <- L.indentLevel
+            c0 <- indentLevel
             sc'
-            c1 <- L.indentLevel
+            c1 <- indentLevel
             -- Just like the other block level constructs, a block quote
             -- marker may be preceded by up to three spaces.
             guard (unPos c1 - unPos c0 < 4)
             void (char '>')
-            c2 <- L.indentLevel
+            c2 <- indentLevel
             -- A single space after the marker is a part of it. A tab is not
             -- consumed, but one column of it belongs to the marker all the
             -- same, which is why we only shift the base here.
@@ -1407,6 +1411,11 @@ replaceEof altLabel = \case
   TrivialError pos us es -> TrivialError pos (f <$> us) (E.map f es)
   FancyError pos xs -> FancyError pos xs
   where
+#if MIN_VERSION_megaparsec(10,0,0)
+    f :: ErrorItem p Char -> ErrorItem p Char
+#else
+    f :: ErrorItem Char -> ErrorItem Char
+#endif
     f EndOfInput = Label (NE.fromList altLabel)
     f x = x
 
@@ -1511,7 +1520,11 @@ mailtoScheme = fromJust (URI.mkScheme "mailto")
 toNesTokens :: Text -> NonEmpty Char
 toNesTokens = NE.fromList . T.unpack
 
+#if MIN_VERSION_megaparsec(10,0,0)
+unexpEic :: MonadParsec e Text m => ErrorItem 'Unexpected Char -> m a
+#else
 unexpEic :: MonadParsec e Text m => ErrorItem Char -> m a
+#endif
 unexpEic x =
   failure
     (Just x)
