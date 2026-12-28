@@ -73,6 +73,7 @@ import Lens.Micro (Lens', over, set, (.~), (^.))
 import Lens.Micro.Extras (view)
 import Text.Megaparsec hiding (State)
 import Text.Megaparsec qualified as M
+import Text.Megaparsec.State (initialState)
 import Text.URI (URI)
 
 import Text.MMark.Parser.Internal.Type
@@ -301,19 +302,16 @@ mkInitialState ::
   Int ->
   M.State Text e
 mkInitialState file input offset =
-  M.State
-    { stateInput = input,
-      stateOffset = offset,
+  st
+    { stateOffset = offset,
       statePosState =
-        PosState
-          { pstateInput = input,
-            pstateOffset = offset,
-            pstateSourcePos = initialPos file,
-            pstateTabWidth = mkPos 4,
-            pstateLinePrefix = ""
-          },
-      stateParseErrors = []
+        (statePosState st)
+          { pstateOffset = offset,
+            pstateTabWidth = mkPos 4
+          }
     }
+  where
+    st = initialState file input
 
 -- | Locally change state in a state monad and then restore it back.
 locally :: MonadState s m => Lens' s a -> a -> m b -> m b

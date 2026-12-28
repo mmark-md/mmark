@@ -1,3 +1,4 @@
+{-# LANGUAGE CPP #-}
 {-# LANGUAGE DeriveDataTypeable #-}
 {-# LANGUAGE DeriveGeneric #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
@@ -72,13 +73,15 @@ import Data.Hashable (Hashable)
 import Data.List (intercalate)
 import Data.List.NonEmpty (NonEmpty (..))
 import Data.List.NonEmpty qualified as NE
-import Data.Proxy
 import Data.Text (Text)
 import Data.Text qualified as T
 import GHC.Generics
 import Lens.Micro.TH
 import Text.Megaparsec
 import Text.URI (URI)
+#if !MIN_VERSION_megaparsec(10,0,0)
+import Data.Proxy
+#endif
 
 ----------------------------------------------------------------------------
 -- Block-level parser state
@@ -343,7 +346,7 @@ instance ShowErrorComponent MMarkErr where
     YamlParseError str ->
       "YAML parse error: " ++ str
     NonFlankingDelimiterRun dels ->
-      showTokens (Proxy :: Proxy Text) dels
+      showDelimiterRun dels
         ++ " should be in left- or right- flanking position"
     ListStartIndexTooBig n ->
       "ordered list start numbers must be nine digits or less, "
@@ -375,10 +378,18 @@ instance ShowErrorComponent MMarkErr where
     UnknownHtmlEntityName name ->
       "unknown HTML5 entity name: \"" ++ T.unpack name ++ "\""
     UnmatchedClosingDelimiterRun dels ->
-      showTokens (Proxy :: Proxy Text) dels
+      showDelimiterRun dels
         ++ " does not have a matching opening delimiter run"
 
 instance NFData MMarkErr
+
+-- | Render a delimiter run as a 'Text' stream renders its tokens.
+showDelimiterRun :: NonEmpty Char -> String
+#if MIN_VERSION_megaparsec(10,0,0)
+showDelimiterRun = showTokens @Text
+#else
+showDelimiterRun = showTokens (Proxy :: Proxy Text)
+#endif
 
 -- | Print a pretty list where items are separated with commas and the word
 -- “or” according to the rules of English punctuation.
