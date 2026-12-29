@@ -1,3 +1,14 @@
+## Unreleased
+
+* MMark decodes the YAML block with
+  [`yamlet`](https://hackage.haskell.org/package/yamlet) instead of `yaml`,
+  which binds the C library libyaml, so the block follows YAML 1.2: `yes`,
+  `no`, `on`, and `off` are strings, and `<<` is an ordinary key rather
+  than a merge key. A duplicate key is now an error. Every error in the
+  block is reported where it occurs, with a description that names the
+  path of the value, e.g. `a: undefined alias *x`. [PR
+  151](https://github.com/mmark-md/mmark/pull/151).
+
 ## MMark 0.1.0.3
 
 * Works with Megaparsec 10, dropped support for Megaparsec older than 9.6.1.
