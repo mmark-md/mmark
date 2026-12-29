@@ -18,8 +18,8 @@ processor AMD Ryzen AI 9 HX 370 w/ Radeon 890M
 
 # group        allocated  instructions  benchmark
 block           18061600      20472160  ATX heading
-block            4004000       6513132  YAML block
-block             498400        582686  YAML block to the end
+block            4057600       6570868  YAML block
+block             504000        587642  YAML block to the end
 block           41972000      45131211  blockquote
 block           23281600      25016364  fenced code block
 block           21932000      25773072  indented code block
@@ -29,7 +29,7 @@ block           69206400      73179264  ordered list
 block           40152000      43187446  paragraph
 block           52006344      52704171  reference definition
 block           42851200      43797212  table
-block            8660000       9176571  thematic break
+block            8660000       9177829  thematic break
 block           86446400      92874958  unordered list
 document         5863464       8775625  comprehensive parse
 document          158560        376220  comprehensive render
@@ -38,13 +38,13 @@ document          297712        564148  table render
 extension        6734832      12711906  blockRender
 extension        6851312      13040885  inlineRender
 extension        7457072      14383286  several
-failure          2148000       3453736  YAML multiple documents
-failure          2792800       4182767  YAML non-string key
-failure          3300800       5690193  YAML non-string key alias
-failure          1867200       2709512  YAML syntax
-failure          1973600       3098115  YAML tab
-failure          2197600       3191685  YAML unknown alias
-failure          2035200       3126277  YAML without context
+failure          2177600       3466377  YAML multiple documents
+failure          2822400       4217693  YAML non-string key
+failure          3330400       5707740  YAML non-string key alias
+failure          1884800       2727186  YAML syntax
+failure          1991200       3113135  YAML tab
+failure          2215200       3206705  YAML unknown alias
+failure          2052800       3143965  YAML without context
 failure          5507200       6106554  destination
 failure          8071184       8100397  duplicate reference definition
 failure          4477600       4534478  empty destination
@@ -112,32 +112,32 @@ node              342032        438125  spanEnd
 node              342032        438125  spanStart
 node              137712        335607  spanUnion
 render          35314144      63807514  ATX heading
-render           7466712       7647214  Unicode
-render           7167712       5926016  YAML block
-render           4780864       1268084  YAML block to the end
-render          24077448      37645603  autolink
+render           7466712       7644592  Unicode
+render           7167712       5927258  YAML block
+render           4780864       1268614  YAML block to the end
+render          24077448      37640522  autolink
 render          35766944      65086506  blockquote
-render          13911096      20377301  code span
+render          13911096      20372503  code span
 render          49699080      90295615  emphasis
 render           7265464       6357707  entity
-render           7187504       6116676  escape
+render           7187504       6113261  escape
 render          27791616      48939456  fenced code block
-render           9551280      10786449  hard line break
-render          28893392      46439547  image
+render           9551280      10782836  hard line break
+render          28893392      46432766  image
 render          24065616      41356862  indented code block
 render          53222856      89964122  inline link
-render           8497048       9141684  intraword underscores
+render           8497048       9140293  intraword underscores
 render          15645384      23458353  line endings
 render          30417048      52102147  nested list
 render          70037480     123010761  ordered list
 render          34693888      63691067  paragraph
-render           7450856       7710934  plain
+render           7450856       7709067  plain
 render          46100792      76048482  reference definition
 render          23521104      35630824  reference link
-render          10533848      12831195  special characters
+render          10533848      12827831  special characters
 render          20234440      32277989  strikeout, subscript, superscript
 render          90400632     169289580  table
-render          13085680      18326134  thematic break
+render          13085680      18324168  thematic break
 render          80176408     152212544  unordered list
 scanner            88032        256955  projectYaml
 scanner            88032        143955  projectYaml without YAML

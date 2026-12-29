@@ -139,12 +139,13 @@ pYamlBlock :: BParser (Either (NonEmpty (Int, String)) Aeson.Value)
 pYamlBlock = do
   string "---" *> sc' *> eol
   let go acc = do
+        o <- getOffset
         l <- takeWhileP Nothing notNewline
         void (optional eol)
         e <- atEnd
         if e || T.stripEnd l == "---"
           then return acc
-          else go (acc . (l :))
+          else go (acc . ((o, l) :))
   doffset <- getOffset
   ls <- go id <*> ([] <$ sc)
   return $ decodeYaml ls doffset
@@ -1432,21 +1433,22 @@ isEmailUri uri =
         else Nothing
     _ -> Nothing
 
--- | Decode the YAML block to an 'Aeson.Value'. On failure return the
--- offsets of the errors, in order, with their descriptions.
-decodeYaml :: [T.Text] -> Int -> Either (NonEmpty (Int, String)) Aeson.Value
+-- | Decode the YAML block, given as lines with their offsets, to an
+-- 'Aeson.Value'. On failure return the offsets of the errors, in order, with
+-- their descriptions. An error without a position is at the given offset of
+-- the block.
+decodeYaml ::
+  [(Int, T.Text)] ->
+  Int ->
+  Either (NonEmpty (Int, String)) Aeson.Value
 decodeYaml ls doffset =
   first (NE.sortWith fst . fmap located) $
-    Yamlet.decodeText (T.intercalate "\n" ls)
+    Yamlet.decodeText (T.intercalate "\n" (snd <$> ls))
   where
     located err = (offsetOf err.location, describe err)
-    offsetOf loc
-      | loc.line == 0 = doffset
-      | otherwise =
-          doffset
-            + sum (map ((+ 1) . T.length) (take (loc.line - 1) ls))
-            + loc.column
-            - 1
+    offsetOf loc = case drop (loc.line - 1) ls of
+      (o, _) : _ | loc.line > 0 -> o + loc.column - 1
+      _ -> doffset
     describe err = case Yamlet.pathElements err.path of
       [] -> err.message
       _ -> Yamlet.renderPath err.path ++ ": " ++ err.message
