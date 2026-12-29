@@ -232,27 +232,29 @@ consumption of the Haskell markdown libraries that are still maintained by
 running each of them on the same markdown document (the readme of
 `megaparsec`, about 19 KB) and rendering it as HTML:
 
-Library              | Parsing library | Execution time | Allocated   | Max residency
----------------------|-----------------|---------------:|------------:|-------------:
-`cmark-0.6.1`        | Custom C code   |       177.7 μs |     175,464 |        63,112
-`commonmark-0.3`     | Parsec          |       7.502 ms |  39,616,824 |     1,042,184
-`mmark-0.1.0.0`      | Megaparsec      |       7.680 ms |  33,609,608 |        70,712
-`pandoc-3.10.2`      | Parsec          |       26.85 ms | 157,760,336 |     1,029,112
+Library              | Parsing library | Execution time | Allocated  | Copied by GC
+---------------------|-----------------|---------------:|-----------:|------------:
+`cmark-0.6.1`        | Custom C code   |         185 μs |     42,072 |          193
+`mmark-0.1.0.3`      | Megaparsec      |        3.50 ms | 20,390,023 |    1,092,910
+`commonmark-0.4`     | Parsec          |        5.10 ms | 28,441,728 |    3,662,143
+`pandoc-3.15`        | Parsec          |        9.99 ms | 58,835,488 |    3,582,351
 
-*Results are ordered from fastest to slowest. Measured with GHC 9.10.3.*
+*Results are ordered from fastest to slowest. Measured with GHC 9.14.2 and
+`megaparsec` 10.0.1.*
 
 `cmark` is a binding to the C reference implementation, so it is in a
 different league and will stay there. Among the Haskell implementations,
-`mmark` and `commonmark` take about the same time, `mmark` allocating
-somewhat less, and `pandoc` costs about three and a half times as much as
+`mmark` is the fastest: it takes about 30% less time than `commonmark` and
+allocates about 30% less, and `pandoc` costs two to three times as much as
 either—which is the price of being able to read and write everything rather
 than one thing.
 
-The number I would draw attention to is the last column. `mmark` holds on to
-about 70 KB while it works, where `commonmark` and `pandoc` hold on to
-around a megabyte, roughly fifteen times as much. If you render many
-documents in one process, that is the figure that decides how the memory
-profile of your program looks.
+The last column is how many bytes the garbage collector copies, which grows
+with how much a library holds on to while it works. `mmark` copies about
+1 MB, less than a third of what `commonmark` and `pandoc` copy. The memory
+that `cmark` takes in C does not show up in these figures. Earlier versions
+of this table showed the maximum residency instead, as `weigh` measured it,
+which sampled too rarely to catch the peak.
 
 Two libraries that appeared in earlier versions of this table, `cheapskate`
 and `markdown`, have been dropped: neither has had a release since 2020.
