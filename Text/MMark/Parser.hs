@@ -49,9 +49,6 @@ import Text.Email.Validate qualified as Email
 import Text.Megaparsec hiding (State (..), parse)
 import Text.Megaparsec.Char hiding (eol)
 import Text.Megaparsec.Char.Lexer qualified as L
-#if !MIN_VERSION_megaparsec(10,0,0)
-import Text.Megaparsec.Char.Lexer (indentLevel)
-#endif
 import Text.Megaparsec.State qualified as State
 import Text.URI (URI)
 import Text.URI qualified as URI
@@ -63,6 +60,10 @@ import Text.MMark.Internal.Type
 import Text.MMark.Parser.HtmlEntities (htmlEntityMap)
 import Text.MMark.Parser.Internal
 import Text.MMark.Util
+
+#if !MIN_VERSION_megaparsec(10,0,0)
+import Text.Megaparsec.Char.Lexer (indentLevel)
+#endif
 
 ----------------------------------------------------------------------------
 -- Top-level API
