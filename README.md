@@ -265,8 +265,6 @@ and `markdown`, have been dropped: neither has had a release since 2020.
   commonly useful MMark extensions.
 * [`mmark-cli`](https://hackage.haskell.org/package/mmark-cli) is a command
   line interface to MMark.
-* [`flycheck-mmark`](https://github.com/mmark-md/flycheck-mmark) is a way to
-  check markdown documents against MMark parser interactively from Emacs.
 
 ## Contribution
 
