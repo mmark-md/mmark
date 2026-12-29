@@ -2379,6 +2379,11 @@ spec = parallel $ do
                 ~~-> [ errFancy 15 mappingErr,
                        err 33 (ueib <> etok '*' <> eic)
                      ]
+        it "reports the right offset after any kind of line break" $ do
+          "---\r\nx: 100\r\ny: x:\r\n---\r\nHere we go."
+            ~-> errFancy 17 mappingErr
+          "---\rx: 100\ry: x:\r---\rHere we go."
+            ~-> errFancy 15 mappingErr
         it "reports every error in the order of their offsets" $
           "---\na: 1\na: 2\n---\nHere we go."
             ~~-> [ errFancy 4 (yamlErr "the first key \"a\""),
