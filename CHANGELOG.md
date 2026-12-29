@@ -1,4 +1,4 @@
-## Unreleased
+## MMark 0.1.1.0
 
 * MMark decodes the YAML block with
   [`yamlet`](https://hackage.haskell.org/package/yamlet) instead of `yaml`,
