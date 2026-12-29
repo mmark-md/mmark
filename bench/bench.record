@@ -17,81 +17,81 @@ compiler ghc 9.14.2
 processor AMD Ryzen AI 9 HX 370 w/ Radeon 890M
 
 # group        allocated  instructions  benchmark
-block           18061600      20472160  ATX heading
-block            4057600       6570868  YAML block
-block             504000        587642  YAML block to the end
-block           41972000      45131211  blockquote
-block           23281600      25016364  fenced code block
-block           21932000      25773072  indented code block
-block           12668000      13839389  line endings
-block           30750400      31089640  nested list
-block           69206400      73179264  ordered list
-block           40152000      43187446  paragraph
-block           52006344      52704171  reference definition
-block           42851200      43797212  table
-block            8660000       9177829  thematic break
-block           86446400      92874958  unordered list
-document         5863464       8775625  comprehensive parse
-document          158560        376220  comprehensive render
-document         2892408       2658825  table parse
+block           18068800      20394895  ATX heading
+block            4031200       6536321  YAML block
+block             504000        583926  YAML block to the end
+block           41692800      44738626  blockquote
+block           23159200      24850452  fenced code block
+block           21805600      25630245  indented code block
+block           12556800      13731652  line endings
+block           30328800      30864368  nested list
+block           68543200      72470454  ordered list
+block           39855200      42904019  paragraph
+block           52006344      53110110  reference definition
+block           42468000      43623020  table
+block            8595200       9107018  thematic break
+block           85424000      92181941  unordered list
+document         5840424       8755800  comprehensive parse
+document          158560        376284  comprehensive render
+document         2854432       2665233  table parse
 document          297712        564148  table render
 extension        6734832      12711906  blockRender
 extension        6851312      13040885  inlineRender
 extension        7457072      14383286  several
-failure          2177600       3466377  YAML multiple documents
-failure          2822400       4217693  YAML non-string key
-failure          3330400       5707740  YAML non-string key alias
-failure          1884800       2727186  YAML syntax
-failure          1991200       3113135  YAML tab
-failure          2215200       3206705  YAML unknown alias
-failure          2052800       3143965  YAML without context
-failure          5507200       6106554  destination
-failure          8071184       8100397  duplicate reference definition
-failure          4477600       4534478  empty destination
-failure          1972800       2259665  empty heading
-failure          3837600       3659438  empty image
-failure          3478400       3558897  empty link text
-failure          4161600       4692599  image in image
-failure          7706376      10661594  invalid destination
-failure          3744800       3918060  invalid numeric character
-failure          5905600       6267520  link in link
-failure          8002400       8102129  list index out of order
-failure          5884800       6133020  list start index too big
-failure          4836000       4618209  missing collapsed reference
-failure          4827200       5080105  missing image reference
-failure          5478400       5137680  missing reference
-failure          9796784       9784178  missing reference, one suggestion
-failure         17899176      18429676  missing reference, three suggestions
-failure         13811984      14029543  missing reference, two suggestions
-failure          4215200       4266137  non-flanking closing delimiter run
-failure          3639200       3577453  non-flanking delimiter run
-failure          6256776       8705319  reference definition URI
-failure          7215184       7731431  reference definition title
-failure         15915200      18644645  several
-failure         10473600      10711724  table
-failure          4989600       5257036  table at the end
-failure          2450400       2909793  too many hashes
-failure          7485592      10641714  unclosed destination
-failure          4106400       4375648  unclosed emphasis
-failure          2745600       3538349  unclosed fence
-failure          3536800       3462426  unclosed link
-failure          9998384      11065715  unclosed title
-failure          3624000       3537051  unknown entity
-failure          3574400       3502063  unmatched closing delimiter run
-inline           5939200      12471700  Unicode
-inline          33544736      53602443  autolink
-inline           6438400       7147230  code span
-inline          23394400      28665816  emphasis
-inline           4995200       6520837  entity
-inline           3593600       3405315  escape
-inline           4804800       4438218  hard line break
-inline          22336760      29032022  image
-inline          37940720      50625261  inline link
-inline           4956800       5750766  intraword underscores
-inline           7551200       9475481  plain
-inline          31464768      32130784  reference link
-inline          13476000      15900036  special characters
-inline           8487200       9374002  strikeout, subscript, superscript
+failure          2177600       3461266  YAML multiple documents
+failure          2822400       4214793  YAML non-string key
+failure          3330400       5704838  YAML non-string key alias
+failure          1884800       2724188  YAML syntax
+failure          1991200       3117056  YAML tab
+failure          2215200       3203464  YAML unknown alias
+failure          2052800       3141529  YAML without context
+failure          5504800       6141626  destination
+failure          8095984       8235940  duplicate reference definition
+failure          4456800       4515571  empty destination
+failure          1979200       2256498  empty heading
+failure          3816800       3646934  empty image
+failure          3457600       3527519  empty link text
+failure          4137600       4674208  image in image
+failure          7711184      10764161  invalid destination
+failure          3734400       3897419  invalid numeric character
+failure          5884800       6246910  link in link
+failure          7951200       8060546  list index out of order
+failure          5855200       6105652  list start index too big
+failure          4814400       4590115  missing collapsed reference
+failure          4803200       5049654  missing image reference
+failure          5456800       5112519  missing reference
+failure          9787984       9834005  missing reference, one suggestion
+failure         17915976      18592458  missing reference, three suggestions
+failure         13815984      14160933  missing reference, two suggestions
+failure          4193600       4258360  non-flanking closing delimiter run
+failure          3618400       3559879  non-flanking delimiter run
+failure          6272784       8759690  reference definition URI
+failure          7227184       7795153  reference definition title
+failure         15864800      18567241  several
+failure         10409600      10691017  table
+failure          4971200       5267284  table at the end
+failure          2456800       2907848  too many hashes
+failure          7486384      10743854  unclosed destination
+failure          4078400       4369684  unclosed emphasis
+failure          2732800       3530826  unclosed fence
+failure          3513600       3435041  unclosed link
+failure         10183192      11223921  unclosed title
+failure          3610400       3515668  unknown entity
+failure          3553600       3480033  unmatched closing delimiter run
+inline           5912800      12440430  Unicode
+inline          33670320      54351500  autolink
+inline           6365600       7060445  code span
+inline          23297600      28470094  emphasis
+inline           5072000       6522257  entity
+inline           3567200       3368260  escape
+inline           4736800       4367806  hard line break
+inline          22571160      29614975  image
+inline          38428720      51966074  inline link
+inline           4924000       5711283  intraword underscores
+inline           7524800       9442228  plain
+inline          31537568      32339698  reference link
+inline          13487200      16169525  special characters
+inline           8456800       9293810  strikeout, subscript, superscript
 instance           18856        178083  Eq Block
 instance           37808         84828  Foldable Block
 instance           88216        117770  Functor Block
@@ -111,34 +111,34 @@ node              703392        914552  setInlineSpan
 node              342032        438125  spanEnd
 node              342032        438125  spanStart
 node              137712        335607  spanUnion
-render          35314144      63807514  ATX heading
+render          35314144      63796138  ATX heading
 render           7466712       7644592  Unicode
 render           7167712       5927258  YAML block
-render           4780864       1268614  YAML block to the end
-render          24077448      37640522  autolink
+render           4780864       1268278  YAML block to the end
+render          24077448      37646977  autolink
 render          35766944      65086506  blockquote
-render          13911096      20372503  code span
-render          49699080      90295615  emphasis
-render           7265464       6357707  entity
-render           7187504       6113261  escape
+render          13911096      20353331  code span
+render          49699080      90359741  emphasis
+render           7266280       6349653  entity
+render           7187504       6110733  escape
 render          27791616      48939456  fenced code block
-render           9551280      10782836  hard line break
-render          28893392      46432766  image
+render           9551280      10781683  hard line break
+render          28893392      46440403  image
 render          24065616      41356862  indented code block
-render          53222856      89964122  inline link
+render          53228528      89978770  inline link
 render           8497048       9140293  intraword underscores
 render          15645384      23458353  line endings
-render          30417048      52102147  nested list
+render          30413360      52102147  nested list
 render          70037480     123010761  ordered list
 render          34693888      63691067  paragraph
-render           7450856       7709067  plain
-render          46100792      76048482  reference definition
+render           7450856       7708266  plain
+render          46100792      76056142  reference definition
 render          23521104      35630824  reference link
-render          10533848      12827831  special characters
-render          20234440      32277989  strikeout, subscript, superscript
+render          10533848      12830632  special characters
+render          20234440      32274664  strikeout, subscript, superscript
 render          90400632     169289580  table
 render          13085680      18324168  thematic break
-render          80176408     152212544  unordered list
+render          80167600     152212544  unordered list
 scanner            88032        256955  projectYaml
 scanner            88032        143955  projectYaml without YAML
 scanner            53632        624550  runScanner
