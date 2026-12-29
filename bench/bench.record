@@ -18,33 +18,33 @@ processor AMD Ryzen AI 9 HX 370 w/ Radeon 890M
 
 # group        allocated  instructions  benchmark
 block           18061600      20472160  ATX heading
-block           11010136      23695144  YAML block
-block             620800        794775  YAML block to the end
-block           41906400      45089182  blockquote
+block            4004000       6513132  YAML block
+block             498400        582686  YAML block to the end
+block           41972000      45131211  blockquote
 block           23281600      25016364  fenced code block
-block           21927200      25770205  indented code block
+block           21932000      25773072  indented code block
 block           12668000      13839389  line endings
-block           30750400      31085728  nested list
+block           30750400      31089640  nested list
 block           69206400      73179264  ordered list
-block           40147200      43182848  paragraph
+block           40152000      43187446  paragraph
 block           52006344      52704171  reference definition
-block           42836800      43797212  table
+block           42851200      43797212  table
 block            8660000       9176571  thematic break
-block           86446400      92846714  unordered list
-document         5862744       8775625  comprehensive parse
+block           86446400      92874958  unordered list
+document         5863464       8775625  comprehensive parse
 document          158560        376220  comprehensive render
 document         2892408       2658825  table parse
 document          297712        564148  table render
 extension        6734832      12711906  blockRender
 extension        6851312      13040885  inlineRender
 extension        7457072      14383286  several
-failure          5851760      12351370  YAML multiple documents
-failure          3477600       6828899  YAML non-string key
-failure          6551808      12879743  YAML non-string key alias
-failure          5047880       9614146  YAML syntax
-failure          3850304       6406573  YAML tab
-failure          4073512       7861233  YAML unknown alias
-failure          4759824       9347976  YAML without context
+failure          2148000       3453736  YAML multiple documents
+failure          2792800       4182767  YAML non-string key
+failure          3300800       5690193  YAML non-string key alias
+failure          1867200       2709512  YAML syntax
+failure          1973600       3098115  YAML tab
+failure          2197600       3191685  YAML unknown alias
+failure          2035200       3126277  YAML without context
 failure          5507200       6106554  destination
 failure          8071184       8100397  duplicate reference definition
 failure          4477600       4534478  empty destination
@@ -55,7 +55,7 @@ failure          4161600       4692599  image in image
 failure          7706376      10661594  invalid destination
 failure          3744800       3918060  invalid numeric character
 failure          5905600       6267520  link in link
-failure          8002400       8101311  list index out of order
+failure          8002400       8102129  list index out of order
 failure          5884800       6133020  list start index too big
 failure          4836000       4618209  missing collapsed reference
 failure          4827200       5080105  missing image reference
@@ -67,7 +67,7 @@ failure          4215200       4266137  non-flanking closing delimiter run
 failure          3639200       3577453  non-flanking delimiter run
 failure          6256776       8705319  reference definition URI
 failure          7215184       7731431  reference definition title
-failure         15910400      18640868  several
+failure         15915200      18644645  several
 failure         10473600      10711724  table
 failure          4989600       5257036  table at the end
 failure          2450400       2909793  too many hashes
@@ -111,19 +111,19 @@ node              703392        914552  setInlineSpan
 node              342032        438125  spanEnd
 node              342032        438125  spanStart
 node              137712        335607  spanUnion
-render          35314144      63795919  ATX heading
+render          35314144      63807514  ATX heading
 render           7466712       7647214  Unicode
-render           7231072       6079097  YAML block
-render           4782088       1270708  YAML block to the end
-render          24077448      37641034  autolink
+render           7167712       5926016  YAML block
+render           4780864       1268084  YAML block to the end
+render          24077448      37645603  autolink
 render          35766944      65086506  blockquote
-render          13911096      20372952  code span
-render          49699080      90393835  emphasis
-render           7265464       6354096  entity
-render           7187504       6113317  escape
-render          27791616      48932058  fenced code block
-render           9551280      10785295  hard line break
-render          28893392      46444640  image
+render          13911096      20377301  code span
+render          49699080      90295615  emphasis
+render           7265464       6357707  entity
+render           7187504       6116676  escape
+render          27791616      48939456  fenced code block
+render           9551280      10786449  hard line break
+render          28893392      46439547  image
 render          24065616      41356862  indented code block
 render          53222856      89964122  inline link
 render           8497048       9141684  intraword underscores
@@ -131,13 +131,13 @@ render          15645384      23458353  line endings
 render          30417048      52102147  nested list
 render          70037480     123010761  ordered list
 render          34693888      63691067  paragraph
-render           7450856       7702982  plain
+render           7450856       7710934  plain
 render          46100792      76048482  reference definition
 render          23521104      35630824  reference link
-render          10533848      12828858  special characters
+render          10533848      12831195  special characters
 render          20234440      32277989  strikeout, subscript, superscript
 render          90400632     169289580  table
-render          13085680      18324037  thematic break
+render          13085680      18326134  thematic break
 render          80176408     152212544  unordered list
 scanner            88032        256955  projectYaml
 scanner            88032        143955  projectYaml without YAML

@@ -88,9 +88,8 @@ library
     parser-combinators >=0.4 && <2,
     text-metrics >=0.3 && <2,
     unordered-containers >=0.2.5 && <0.3,
-
-  if !impl(ghcjs >=0)
-    build-depends: yaml >=0.11.5 && <0.12
+    yamlet >=1.0 && <1.1,
+    yamlet-aeson >=1.0 && <1.1,
 
   if impl(ghcjs >=0)
     ghcjs-options:

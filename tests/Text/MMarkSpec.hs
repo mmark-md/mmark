@@ -2362,10 +2362,14 @@ spec = parallel $ do
         it "returns the YAML section (2)" $ do
           doc <- mkDoc "---\nx: 100\ny: 200\n---\n\n"
           MMark.projectYaml doc `shouldBe` Just r
+        it "follows YAML 1.2" $ do
+          doc <- mkDoc "---\nflag: yes\n---\n"
+          MMark.projectYaml doc
+            `shouldBe` Just (object ["flag" .= String "yes"])
       context "when it is invalid" $ do
-        let mappingErr =
-              fancy . ErrorCustom . YamlParseError $
-                "mapping values are not allowed in this context"
+        let yamlErr = fancy . ErrorCustom . YamlParseError
+            mappingErr =
+              yamlErr "unexpected ':', quote the value if it contains \": \""
         it "signals correct parse error" $
           let s = "---\nx: 100\ny: x:\n---\nHere we go."
            in s ~-> errFancy 15 mappingErr
@@ -2375,6 +2379,20 @@ spec = parallel $ do
                 ~~-> [ errFancy 15 mappingErr,
                        err 33 (ueib <> etok '*' <> eic)
                      ]
+        it "reports every error in the order of their offsets" $
+          "---\na: 1\na: 2\n---\nHere we go."
+            ~~-> [ errFancy 4 (yamlErr "the first key \"a\""),
+                   errFancy 9 (yamlErr "duplicate key \"a\"")
+                 ]
+        it "puts the path of the value in the description" $
+          "---\nn: 1e1001\n---\nHere we go."
+            ~-> errFancy
+              7
+              ( yamlErr
+                  "n: the exponent of the number is out of the range from \
+                  \-1000 to 1000, quote the value if it is a string, e.g. \
+                  \'1e1001'"
+              )
 
 ----------------------------------------------------------------------------
 -- Testing extensions
